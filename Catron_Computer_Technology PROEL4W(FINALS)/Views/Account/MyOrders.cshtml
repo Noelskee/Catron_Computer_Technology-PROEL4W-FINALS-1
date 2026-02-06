@@ -1,0 +1,437 @@
+﻿@* @* @page
+
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<style>
+    .orders-container {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 20px;
+    }
+
+    .orders-header {
+        margin-bottom: 30px;
+    }
+
+        .orders-header h1 {
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .orders-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+    .alert {
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+    }
+
+    .alert-error {
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+        color: #721c24;
+    }
+
+    .order-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        margin-bottom: 20px;
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+        .order-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+
+    .order-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .order-number {
+        font-size: 1.2rem;
+        font-weight: 600;
+    }
+
+    .order-date {
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+
+    .order-status {
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .status-pending {
+        background: #ffc107;
+        color: #000;
+    }
+
+    .status-processing {
+        background: #17a2b8;
+        color: white;
+    }
+
+    .status-shipped {
+        background: #007bff;
+        color: white;
+    }
+
+    .status-delivered {
+        background: #28a745;
+        color: white;
+    }
+
+    .status-cancelled {
+        background: #dc3545;
+        color: white;
+    }
+
+    .order-body {
+        padding: 20px;
+    }
+
+    .order-items {
+        margin-bottom: 20px;
+    }
+
+    .order-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        transition: background 0.2s;
+    }
+
+        .order-item:hover {
+            background: #f8f9fa;
+        }
+
+        .order-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+
+    .item-details {
+        flex: 1;
+    }
+
+        .item-details h6 {
+            margin: 0 0 5px 0;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .item-details .text-muted {
+            font-size: 0.9rem;
+        }
+
+    .item-price {
+        text-align: right;
+    }
+
+        .item-price .price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #28a745;
+        }
+
+        .item-price .quantity {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+    .order-summary {
+        border-top: 2px solid #e0e0e0;
+        padding-top: 20px;
+        margin-top: 20px;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        font-size: 0.95rem;
+    }
+
+    .summary-total {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 0;
+        font-size: 1.2rem;
+        font-weight: 700;
+        border-top: 2px solid #333;
+        margin-top: 10px;
+    }
+
+        .summary-total .amount {
+            color: #28a745;
+        }
+
+    .order-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .btn-cancel {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        background: #dc3545;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+        .btn-cancel:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+    .btn-track {
+        padding: 10px 20px;
+        border: 2px solid #667eea;
+        border-radius: 8px;
+        background: white;
+        color: #667eea;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+    }
+
+        .btn-track:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .empty-orders {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+        .empty-orders i {
+            font-size: 4rem;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .empty-orders h3 {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .empty-orders a {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+            .empty-orders a:hover {
+                transform: translateY(-2px);
+            }
+
+    .delivery-info {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+
+        .delivery-info h6 {
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .delivery-info p {
+            margin: 5px 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+            .delivery-info p i {
+                width: 20px;
+                color: #667eea;
+            }
+</style>
+
+<div class="orders-container">
+    <div class="orders-header">
+        <h1><i class="fas fa-shopping-bag"></i> My Orders</h1>
+        <p>Track and manage your orders</p>
+    </div>
+
+    @if (Model.Message != null)
+    {
+        <div class="alert alert-@Model.MessageType">
+            <i class="fa-solid fa-@(Model.MessageType == "success" ? "check-circle" : "exclamation-circle")"></i>
+            <span>@Model.Message</span>
+        </div>
+    }
+
+    @if (Model.Orders == null || !Model.Orders.Any())
+    {
+        <div class="empty-orders">
+            <i class="fas fa-shopping-bag"></i>
+            <h3>No orders yet</h3>
+            <p class="text-muted mb-4">Start shopping to see your orders here</p>
+            <a asp-page="/products">
+                <i class="fas fa-shopping-cart"></i> Start Shopping
+            </a>
+        </div>
+    }
+    else
+    {
+        foreach (var order in Model.Orders)
+        {
+            <div class="order-card">
+                <div class="order-header">
+                    <div>
+                        <div class="order-number">
+                            <i class="fas fa-receipt"></i> Order #@order.OrderNumber
+                        </div>
+                        <div class="order-date">
+                            <i class="far fa-calendar"></i> @order.OrderDate.ToString("MMMM dd, yyyy hh:mm tt")
+                        </div>
+                    </div>
+                    <span class="order-status status-@order.OrderStatus.ToLower()">
+                        @order.OrderStatus
+                    </span>
+                </div>
+
+                <div class="order-body">
+                    <!-- Delivery Information -->
+                    <div class="delivery-info">
+                        <h6><i class="fas fa-shipping-fast"></i> Delivery Information</h6>
+                        <p><i class="fas fa-user"></i> @order.FullName</p>
+                        <p><i class="fas fa-map-marker-alt"></i> @order.Address</p>
+                        @if (!string.IsNullOrEmpty(order.Landmark))
+                        {
+                            <p><i class="fas fa-landmark"></i> @order.Landmark</p>
+                        }
+                        <p><i class="fas fa-envelope"></i> @order.Email</p>
+                        <p><i class="fas fa-phone"></i> @order.ContactNumber</p>
+                        <p><i class="fas fa-credit-card"></i> Payment: @order.PaymentMethod</p>
+                    </div>
+
+                    <!-- Order Items -->
+                    <div class="order-items">
+                        <h6><i class="fas fa-box"></i> Items Ordered</h6>
+                        @if (order.OrderItems != null && order.OrderItems.Any())
+                        {
+                            foreach (var item in order.OrderItems)
+                            {
+                                <div class="order-item">
+                                    <img src="@(item.Product?.ImageUrl ?? "/images/placeholder.png")" alt="@item.ProductTitle" />
+                                    <div class="item-details">
+                                        <h6>@item.ProductTitle</h6>
+                                        @if (!string.IsNullOrEmpty(item.OptionSelected))
+                                        {
+                                            <p class="text-muted">Option: @item.OptionSelected</p>
+                                        }
+                                    </div>
+                                    <div class="item-price">
+                                        <div class="price">₱@item.Subtotal.ToString("N2")</div>
+                                        <div class="quantity">Qty: @item.Quantity × ₱@item.Price.ToString("N2")</div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="order-summary">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span>₱@order.Subtotal.ToString("N2")</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping Fee:</span>
+                            <span>₱@order.ShippingFee.ToString("N2")</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total Amount:</span>
+                            <span class="amount">₱@order.TotalAmount.ToString("N2")</span>
+                        </div>
+                    </div>
+
+                    <!-- Order Actions -->
+                    <div class="order-actions">
+                        @if (order.OrderStatus != "Delivered" && order.OrderStatus != "Cancelled")
+                        {
+                            <form method="post" asp-page-handler="CancelOrder" asp-route-orderId="@order.OrderId"
+                                  onsubmit="return confirm('Are you sure you want to cancel this order?');">
+                                <button type="submit" class="btn-cancel">
+                                    <i class="fas fa-times-circle"></i> Cancel Order
+                                </button>
+                            </form>
+                        }
+                        <a href="#" class="btn-track">
+                            <i class="fas fa-truck"></i> Track Order
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-hide alerts after 5 seconds
+        setTimeout(() => {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 300);
+            });
+        }, 5000);
+    </script>
+}
+ *@ 
